@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Assessment Form - Svadhya Data Collection</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .form-header {
+            background: linear-gradient(135deg, #c471ed 0%, #f64f59 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .form-header h1 {
+            font-size: 26px;
+            margin-bottom: 10px;
+        }
+
+        .form-header p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+
+        .form-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-top: 15px;
+        }
+
+        .form-body {
+            padding: 40px;
+        }
+
+        .form-section {
+            margin-bottom: 35px;
+        }
+
+        .form-section-title {
+            font-size: 18px;
+            color: #c471ed;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .form-group label .required {
+            color: #e74c3c;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="number"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #f5576c;
+            box-shadow: 0 0 0 3px rgba(245, 87, 108, 0.1);
+        }
+
+        .radio-group,
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+        }
+
+        .radio-option,
+        .checkbox-option {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .radio-option:hover,
+        .checkbox-option:hover {
+            border-color: #f5576c;
+            background: #fff5f6;
+        }
+
+        .radio-option input,
+        .checkbox-option input {
+            margin-right: 10px;
+            width: 18px;
+            height: 18px;
+        }
+
+        .scale-group {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .scale-option {
+            flex: 1;
+            text-align: center;
+            padding: 15px 5px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .scale-option:hover {
+            border-color: #f5576c;
+        }
+
+        .scale-option input {
+            display: block;
+            margin: 0 auto 8px;
+        }
+
+        .scale-option span {
+            font-size: 11px;
+            color: #666;
+        }
+
+        .form-footer {
+            background: #f8f9fa;
+            padding: 30px 40px;
+            text-align: center;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+            padding: 15px 50px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(245, 87, 108, 0.4);
+        }
+
+        .privacy-note {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .question-number {
+            display: inline-block;
+            width: 28px;
+            height: 28px;
+            background: #f5576c;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 28px;
+            font-size: 12px;
+            margin-right: 10px;
+        }
+
+        .student-info {
+            background: #fff5f6;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        .student-info h3 {
+            color: #f5576c;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="form-container">
+        <div class="form-header">
+            <h1>📝 Teacher Assessment Form</h1>
+            <p>Comprehensive student evaluation for Svadhya AI Analytics</p>
+            <div class="form-badge">Form 3 of 5 • Teacher Assessment</div>
+        </div>
+
+        <form class="form-body" id="teacherAssessmentForm">
+            <!-- Section 1: Teacher & Student Info -->
+            <div class="form-section">
+                <h2 class="form-section-title">👨‍🏫 Assessment Information</h2>
+
+                <div class="student-info">
+                    <h3>Student Information</h3>
+                    <div class="form-group">
+                        <label>Teacher Name <span class="required">*</span></label>
+                        <input type="text" name="teacherName" required placeholder="Enter your name">
+                    </div>
+                    <div class="form-group">
+                        <label>Teacher Email <span class="required">*</span></label>
+                        <input type="email" name="teacherEmail" required placeholder="teacher@school.edu">
+                    </div>
+                    <div class="form-group">
+                        <label>Subject/Class You Teach <span class="required">*</span></label>
+                        <input type="text" name="subject" required placeholder="e.g., Mathematics, Grade 10-A">
+                    </div>
+                    <div class="form-group">
+                        <label>Student Name <span class="required">*</span></label>
+                        <input type="text" name="studentName" required placeholder="Enter student name">
+                    </div>
+                    <div class="form-group">
+                        <label>Student ID <span class="required">*</span></label>
+                        <input type="text" name="studentId" required placeholder="Enter student ID">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2: Academic Performance -->
+            <div class="form-section">
+                <h2 class="form-section-title">📚 Academic Performance</h2>
+
+                <div class="form-group">
+                    <label><span class="question-number">1</span> How would you rate this student's overall academic
+                        performance?</label>
+                    <div class="scale-group">
+                        <label class="scale-option"><input type="radio" name="academicRating"
+                                value="1"><span>1</span></label>
+                        <label class="scale-option"><input type="radio" name="academicRating"
+                                value="2"><span>2</span></label>
+                        <label class="scale-option"><input type="radio" name="academicRating"
+                                value="3"><span>3</span></label>
+                        <label class="scale-option"><input type="radio" name="academicRating"
+                                value="4"><span>4</span></label>
+                        <label class="scale-option"><input type="radio" name="academicRating"
+                                value="5"><span>5</span></label>
+                        <label class="scale-option"><input type="radio" name="academicRating"
+                                value="6"><span>6</span></label>
+                        <label class="scale-option"><input type="radio" name="academicRating"
+                                value="7"><span>7</span></label>
+                        <label class="scale-option"><input type="radio" name="academicRating"
+                                value="8"><span>8</span></label>
+                        <label class="scale-option"><input type="radio" name="academicRating"
+                                value="9"><span>9</span></label>
+                        <label class="scale-option"><input type="radio" name="academicRating"
+                                value="10"><span>10</span></label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><span class="question-number">2</span> Student's understanding of concepts in your
+                        subject:</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="conceptUnderstanding" value="excellent"> Excellent
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="conceptUnderstanding" value="good"> Good
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="conceptUnderstanding" value="average"> Average
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="conceptUnderstanding" value="poor"> Poor
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="conceptUnderstanding" value="verypoor"> Very Poor
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><span class="question-number">3</span> How does this student perform in examinations?</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="examPerformance" value="excellent"> Consistently Excellent
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="examPerformance" value="good"> Above Average
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="examPerformance" value="average"> Average
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="examPerformance" value="below"> Below Average
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="examPerformance" value="struggling"> Consistently Struggling
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><span class="question-number">4</span> Quality of assignments submitted by this
+                        student:</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="assignmentQuality" value="excellent"> Excellent
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="assignmentQuality" value="good"> Good
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="assignmentQuality" value="average"> Average
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="assignmentQuality" value="poor"> Poor
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><span class="question-number">5</span> Assignment submission rate:</label>
+                    <select name="submissionRate">
+                        <option value="">Select</option>
+                        <option value="100">100% (Always on time)</option>
+                        <option value="90">90%</option>
+                        <option value="80">80%</option>
+                        <option value="70">70%</option>
+                        <option value="60">60%</option>
+                        <option value="below60">Below 60%</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Section 3: Classroom Behavior -->
+            <div class="form-section">
+                <h2 class="form-section-title">🏫 Classroom Behavior & Participation</h2>
+
+                <div class="form-group">
+                    <label><span class="question-number">6</span> Level of class participation:</label>
+                    <div class="scale-group">
+                        <label class="scale-option"><input type="radio" name="participation"
+                                value="1"><span>1</span></label>
+                        <label class="scale-option"><input type="radio" name="participation"
+                                value="2"><span>2</span></label>
+                        <label class="scale-option"><input type="radio" name="participation"
+                                value="3"><span>3</span></label>
+                        <label class="scale-option"><input type="radio" name="participation"
+                                value="4"><span>4</span></label>
+                        <label class="scale-option"><input type="radio" name="participation"
+                                value="5"><span>5</span></label>
+                        <label class="scale-option"><input type="radio" name="participation"
+                                value="6"><span>6</span></label>
+                        <label class="scale-option"><input type="radio" name="participation"
+                                value="7"><span>7</span></label>
+                        <label class="scale-option"><input type="radio" name="participation"
+                                value="8"><span>8</span></label>
+                        <label class="scale-option"><input type="radio" name="participation"
+                                value="9"><span>9</span></label>
+                        <label class="scale-option"><input type="radio" name="participation"
+                                value="10"><span>10</span></label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><span class="question-number">7</span> Does the student ask questions in class?</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="askQuestions" value="frequently"> Frequently
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="askQuestions" value="sometimes"> Sometimes
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="askQuestions" value="rarely"> Rarely
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="askQuestions" value="never"> Never
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><span class="question-number">8</span> How does the student interact with peers during group
+                        activities?</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="groupInteraction" value="leader"> Natural Leader
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="groupInteraction" value="active"> Active Participant
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="groupInteraction" value="passive"> Passive Participant
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="groupInteraction" value="disengaged"> Disengaged
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><span class="question-number">9</span> Attention and focus in class:</label>
+                    <select name="attention">
+                        <option value="">Select</option>
+                        <option value="excellent">Excellent - Always focused</option>
+                        <option value="good">Good - Usually focused</option>
+                        <option value="average">Average - Sometimes distracted</option>
+                        <option value="poor">Poor - Often distracted</option>
+                        <option value="verypoor">Very Poor - Rarely focused</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Section 4: Behavioral Assessment -->
+            <div class="form-section">
+                <h2 class="form-section-title">⚠️ Behavioral & Attitudinal Assessment</h2>
+
+                <div class="form-group">
+                    <label><span class="question-number">10</span> Does the student exhibit any concerning
+                        behaviors?</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="concerns" value="absenteeism"> Frequent Absenteeism
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="concerns" value="late"> Late Arrivals
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="concerns" value="disruption"> Classroom Disruption
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="concerns" value="withdrawn"> Social Withdrawal
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="concerns" value="motivation"> Lack of Motivation
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="concerns" value="none"> No concerns
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><span class="question-number">11</span> Teacher's overall impression of student's risk of
+                        disengagement:</label>
+                    <div class="scale-group">
+                        <label class="scale-option"><input type="radio" name="riskImpression"
+                                value="1"><span>1-Low</span></label>
+                        <label class="scale-option"><input type="radio" name="riskImpression"
+                                value="2"><span>2</span></label>
+                        <label class="scale-option"><input type="radio" name="riskImpression"
+                                value="3"><span>3</span></label>
+                        <label class="scale-option"><input type="radio" name="riskImpression"
+                                value="4"><span>4</span></label>
+                        <label class="scale-option"><input type="radio" name="riskImpression"
+                                value="5"><span>5-Med</span></label>
+                        <label class="scale-option"><input type="radio" name="riskImpression"
+                                value="6"><span>6</span></label>
+                        <label class="scale-option"><input type="radio" name="riskImpression"
+                                value="7"><span>7</span></label>
+                        <label class="scale-option"><input type="radio" name="riskImpression"
+                                value="8"><span>8</span></label>
+                        <label class="scale-option"><input type="radio" name="riskImpression"
+                                value="9"><span>9</span></label>
+                        <label class="scale-option"><input type="radio" name="riskImpression"
+                                value="10"><span>10-High</span></label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><span class="question-number">12</span> Has there been any recent change in student's
+                        behavior?</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="behaviorChange" value="significant"> Significant Negative Change
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="behaviorChange" value="minor"> Minor Change
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="behaviorChange" value="no"> No Change
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="behaviorChange" value="positive"> Positive Change
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 5: Additional Assessment -->
+            <div class="form-section">
+                <h2 class="form-section-title">📋 Additional Observations</h2>
+
+                <div class="form-group">
+                    <label><span class="question-number">13</span> Does the student seek help when needed?</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="seekHelp" value="always"> Always
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="seekHelp" value="sometimes"> Sometimes
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="seekHelp" value="rarely"> Rarely
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="seekHelp" value="never"> Never
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><span class="question-number">14</span> How would you rate student's organizational
+                        skills?</label>
+                    <select name="organizationalSkills">
+                        <option value="">Select</option>
+                        <option value="excellent">Excellent</option>
+                        <option value="good">Good</option>
+                        <option value="average">Average</option>
+                        <option value="poor">Poor</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label><span class="question-number">15</span> Additional comments or concerns about this
+                        student:</label>
+                    <textarea name="additionalComments" rows="4"
+                        placeholder="Any specific observations, concerns, or positive highlights..."></textarea>
+                </div>
+            </div>
+        </form>
+
+        <div class="form-footer">
+            <button type="button" class="btn-submit"
+                onclick="alert('This form is ready for Google Forms import.')">Submit Assessment</button>
+            <p class="privacy-note">🔒 Assessment data is confidential and secure</p>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parent/Guardian Feedback - Svadhya Data Collection</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .form-header {
+            background: linear-gradient(135deg, #0c3483 0%, #a2b6df 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .form-header h1 {
+            font-size: 26px;
+            margin-bottom: 10px;
+        }
+
+        .form-header p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+
+        .form-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-top: 15px;
+        }
+
+        .form-body {
+            padding: 40px;
+        }
+
+        .form-section {
+            margin-bottom: 35px;
+        }
+
+        .form-section-title {
+            font-size: 18px;
+            color: #0c3483;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .form-group label .required {
+            color: #e74c3c;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="number"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #4facfe;
+            box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.1);
+        }
+
+        .radio-group,
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+        }
+
+        .radio-option,
+        .checkbox-option {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .radio-option:hover,
+        .checkbox-option:hover {
+            border-color: #4facfe;
+            background: #f0f9ff;
+        }
+
+        .radio-option input,
+        .checkbox-option input {
+            margin-right: 10px;
+            width: 18px;
+            height: 18px;
+        }
+
+        .scale-group {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .scale-option {
+            flex: 1;
+            text-align: center;
+            padding: 15px 5px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .scale-option:hover {
+            border-color: #4facfe;
+        }
+
+        .scale-option input {
+            display: block;
+            margin: 0 auto 8px;
+        }
+
+        .scale-option span {
+            font-size: 11px;
+            color: #666;
+        }
+
+        .form-footer {
+            background: #f8f9fa;
+            padding: 30px 40px;
+            text-align: center;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            border: none;
+            padding: 15px 50px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(79, 172, 254, 0.4);
+        }
+
+        .privacy-note {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .question-number {
+            display: inline-block;
+            width: 28px;
+            height: 28px;
+            background: #4facfe;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 28px;
+            font-size: 12px;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="form-container">
+        <div class="form-header">
+            <h1>👨‍👩‍👧 Parent/Guardian Feedback Form</h1>
+            <p>Family environment and support system assessment</p>
+            <div class="form-badge">Form 4 of 5 • Parent Feedback</div>
+        </div>
+
+        <form class="form-body" id="parentFeedbackForm">
+            <!-- Section 1: Parent Information -->
+            <div class="form-section">
+                <h2 class="form-section-title">📋 Respondent Information</h2>
+
+                <div class="form-group">
+                    <label>Parent/Guardian Name <span class="required">*</span></label>
+                    <input type="text" name="parentName" required placeholder="Enter your name">
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address <span class="required">*</span></label>
+                    <input type="email" name="parentEmail" required placeholder="parent@example.com">
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="text" name="phone" placeholder="+1 (555) 000-0000">
+                </div>
+
+                <div class="form-group">
+                    <label>Student Name <span class="required">*</span></label>
+                    <input type="text" name="studentName" required placeholder="Enter student name">
+                </div>
+
+                <div class="form-group">
+                    <label>Student ID <span class="required">*</span></label>
+                    <input type="text" name="studentId" required placeholder="Enter student ID">
+                </div>
+
+                <div class="form-group">
+                    <label>Relationship to Student <span class="required">*</span></label>
+                    <select name="relationship" required>
+                        <option value="">Select</option>
+                        <option value="mother">Mother</option>
+                        <option value="father">Father</option>
+                        <option value="guardian">Legal Guardian</option>
+                        <option value="grandparent">Grandparent</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Section 2: Home Environment -->
+            <div class="form-section">
+                <h2 class="form-section-title">🏠 Home Environment</h2>
+
+                <div class="form-group">
+                    <label><span class="question-number">1</span> How would you describe your home environment for
+                        studying?</label>
+                    <select name="homeEnvironment">
+                        <option value="">Select</option>
+                        <option value="excellent">Excellent - Quiet, dedicated study space</option>
+                        <option value="good">Good - Mostly quiet</option>
+                        <option value="moderate">Moderate - Some interruptions</option>
+                        <option value="challenging">Challenging - Many distractions</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label><span class="question-number">2</span> Who lives with the student currently?</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="household" value="both_parents"> Both Parents
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="household" value="single_parent"> Single Parent
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="household" value="guardian"> Guardian
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="household" value="grandparents"> Grandparents
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="household" value="siblings"> Siblings
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="household" value="alone"> Lives Alone
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><span class="question-number">3</span> Does the student have access to necessary study
+                        resources at home?</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="studyResources" value="excellent"> Excellent
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="studyResources" value="good"> Good
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="studyResources" value="limited"> Limited
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="studyResources" value="none"> None
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><span class="question-number">4</span> Internet connectivity quality at home:</label>
+                    <select name="internetQuality">
+                        <option value="">Select</option>
+                        <option value="excellent">Excellent - High speed</option>
+                        <option value="good">Good - Reliable</option>
+                        <option value="average">Average - Sometimes slow</option>
+                        <option value="poor">Poor - Unreliable</option>
+                        <option value="none">No internet</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Section 3: Parental Involvement -->
+            <div class="form-section">
+                <h2 class="form-section-title">🤝 Parental Involvement</h2>
+
+                <div class="form-group">
+                    <label><span class="question-number">5</span> How often do you monitor your child's
+                        homework?</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="homeworkMonitoring" value="always"> Always
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="homeworkMonitoring" value="often"> Often
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="homeworkMonitoring" value="sometimes"> Sometimes
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="homeworkMonitoring" value="rarely"> Rarely
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="homeworkMonitoring" value="never"> Never
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><span class="question-number">6</span> How often do you communicate with teachers about your
+                        child's progress?</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="teacherCommunication" value="monthly"> Monthly
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="teacherCommunication" value="quarterly"> Quarterly
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="teacherCommunication" value="rarely"> Rarely
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="teacherCommunication" value="never"> Never
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><span class="question-number">7</span> Do you attend parent-teacher meetings?</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="ptmAttendance" value="always"> Always
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="ptmAttendance" value="sometimes"> Sometimes
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="ptmAttendance" value="rarely"> Rarely
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="ptmAttendance" value="never"> Never
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><span class="question-number">8</span> Rate your involvement in your child's education
+                        (1-10)</label>
+                    <div class="scale-group">
+                        <label class="scale-option"><input type="radio" name="involvement"
+                                value="1"><span>1</span></label>
+                        <label class="scale-option"><input type="radio" name="involvement"
+                                value="2"><span>2</span></label>
+                        <label class="scale-option"><input type="radio" name="involvement"
+                                value="3"><span>3</span></label>
+                        <label class="scale-option"><input type="radio" name="involvement"
+                                value="4"><span>4</span></label>
+                        <label class="scale-option"><input type="radio" name="involvement"
+                                value="5"><span>5</span></label>
+                        <label class="scale-option"><input type="radio" name="involvement"
+                                value="6"><span>6</span></label>
+                        <label class="scale-option"><input type="radio" name="involvement"
+                                value="7"><span>7</span></label>
+                        <label class="scale-option"><input type="radio" name="involvement"
+                                value="8"><span>8</span></label>
+                        <label class="scale-option"><input type="radio" name="involvement"
+                                value="9"><span>9</span></label>
+                        <label class="scale-option"><input type="radio" name="involvement"
+                                value="10"><span>10</span></label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 4: Student Support -->
+            <div class="form-section">
+                <h2 class="form-section-title">💪 Student Support at Home</h2>
+
+                <div class="form-group">
+                    <label><span class="question-number">9</span> Does your child receive academic support/tutoring
+                        outside school?</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="tutoring" value="yes"> Yes
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="tutoring" value="no"> No
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><span class="question-number">10</span> How many hours per week do you or others spend
+                        helping with studies?</label>
+                    <select name="helpHours">
+                        <option value="">Select</option>
+                        <option value="0">None</option>
+                        <option value="1-2">1-2 hours</option>
+                        <option value="3-5">3-5 hours</option>
+                        <option value="5-10">5-10 hours</option>
+                        <option value="10+">More than 10 hours</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label><span class="question-number">11</span> Does your child have access to educational technology
+                        (computer, tablet)?</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="techAccess" value="personal"> Personal device
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="techAccess" value="shared"> Shared device
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="techAccess" value="limited"> Limited access
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="techAccess" value="none"> No access
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><span class="question-number">12</span> Does the family face any financial challenges
+                        affecting education?</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="financialChallenges" value="significant"> Significant challenges
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="financialChallenges" value="some"> Some challenges
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="financialChallenges" value="minimal"> Minimal challenges
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="financialChallenges" value="none"> No challenges
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 5: Student Behavior at Home -->
+            <div class="form-section">
+                <h2 class="form-section-title">🏡 Student Behavior at Home</h2>
+
+                <div class="form-group">
+                    <label><span class="question-number">13</span> How would you describe your child's attitude towards
+                        studies?</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="attitude" value="verypositive"> Very Positive
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="attitude" value="positive"> Positive
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="attitude" value="neutral"> Neutral
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="attitude" value="negative"> Negative
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="attitude" value="verynegative"> Very Negative
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><span class="question-number">14</span> Has there been any significant change in your child's
+                        behavior recently?</label>
+                    <textarea name="behaviorChange" rows="3"
+                        placeholder="Describe any changes you've noticed..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label><span class="question-number">15</span> How many hours does your child spend on recreational
+                        screen time daily?</label>
+                    <select name="screenTime">
+                        <option value="">Select</option>
+                        <option value="less1">Less than 1 hour</option>
+                        <option value="1-2">1-2 hours</option>
+                        <option value="2-3">2-3 hours</option>
+                        <option value="3-4">3-4 hours</option>
+                        <option value="4+">More than 4 hours</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label><span class="question-number">16</span> Does your child show interest in extracurricular
+                        activities?</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="extracurricular" value="veryinterested"> Very Interested
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="extracurricular" value="interested"> Interested
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="extracurricular" value="notinterested"> Not Interested
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><span class="question-number">17</span> Additional comments about your child's home
+                        environment:</label>
+                    <textarea name="additionalComments" rows="4"
+                        placeholder="Any other information that may help us understand your child better..."></textarea>
+                </div>
+            </div>
+        </form>
+
+        <div class="form-footer">
+            <button type="button" class="btn-submit"
+                onclick="alert('This form is ready for Google Forms import.')">Submit Feedback</button>
+            <p class="privacy-note">🔒 Your feedback is confidential and secure</p>
+        </div>
+    </div>
+</body>
+
+</html>

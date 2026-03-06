@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Engagement & Lifestyle - Svadhya Data Collection</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .form-header {
+            background: linear-gradient(135deg, #0f3443 0%, #34e89e 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .form-header h1 {
+            font-size: 26px;
+            margin-bottom: 10px;
+        }
+
+        .form-header p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+
+        .form-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-top: 15px;
+        }
+
+        .form-body {
+            padding: 40px;
+        }
+
+        .form-section {
+            margin-bottom: 35px;
+        }
+
+        .form-section-title {
+            font-size: 18px;
+            color: #0f3443;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .form-group label .required {
+            color: #e74c3c;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="number"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #38ef7d;
+            box-shadow: 0 0 0 3px rgba(56, 239, 125, 0.1);
+        }
+
+        .radio-group,
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+        }
+
+        .radio-option,
+        .checkbox-option {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .radio-option:hover,
+        .checkbox-option:hover {
+            border-color: #38ef7d;
+            background: #f0fff4;
+        }
+
+        .radio-option input,
+        .checkbox-option input {
+            margin-right: 10px;
+            width: 18px;
+            height: 18px;
+        }
+
+        .scale-group {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .scale-option {
+            flex: 1;
+            text-align: center;
+            padding: 15px 5px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .scale-option:hover {
+            border-color: #38ef7d;
+        }
+
+        .scale-option input {
+            display: block;
+            margin: 0 auto 8px;
+        }
+
+        .scale-option span {
+            font-size: 11px;
+            color: #666;
+        }
+
+        .form-footer {
+            background: #f8f9fa;
+            padding: 30px 40px;
+            text-align: center;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            border: none;
+            padding: 15px 50px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(56, 239, 125, 0.4);
+        }
+
+        .privacy-note {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .question-number {
+            display: inline-block;
+            width: 28px;
+            height: 28px;
+            background: #38ef7d;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 28px;
+            font-size: 12px;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="form-container">
+        <div class="form-header">
+            <h1>🎯 Student Engagement & Lifestyle Form</h1>
+            <p>Understanding student engagement patterns and lifestyle factors</p>
+            <div class="form-badge">Form 2 of 5 • Engagement & Lifestyle</div>
+        </div>
+
+        <form class="form-body" id="engagementForm">
+            <!-- Section 1: Digital Engagement -->
+            <div class="form-section">
+                <h2 class="form-section-title">💻 Digital Engagement</h2>
+
+                <div class="form-group">
+                    <label>Student ID <span class="required">*</span></label>
+                    <input type="text" name="studentId" required placeholder="Enter student ID">
+                </div>
+
+                <div class="form-group">
+                    <label><span class="question-number">1</span> How many times per week do you log into the student
+                        portal/learning management system?</label>
+                    <select name="loginFrequency">
+                        <option value="">Select</option>
+                        <option value="0">Never</option>
+                        <option value="1-2">1-2 times</option>
+                        <option value="3-4">3-4 times</option>
+                        <option value="5-6">5-6 times</option>
+                        <option value="7">Daily (7 times)</option>
+                        <option value="8+">More than once daily</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label><span class="question-number">2</span> How often do you participate in online
+                        discussions/forums?</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="onlineDiscussion" value="daily"> Daily
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="onlineDiscussion" value="weekly"> Weekly
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="onlineDiscussion" value="monthly"> Monthly
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="onlineDiscussion" value="rarely"> Rarely/Never
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><span class="question-number">3</span> Average hours spent on digital devices for academic
+                        purposes daily:</label>
+                    <select name="deviceHours">
+                        <option value="">Select</option>
+                        <option value="0-1">Less than 1 hour</option>
+                        <option value="1-2">1-2 hours</option>
+                        <option value="2-3">2-3 hours</option>
+                        <option value="3-4">3-4 hours</option>
+                        <option value="4-5">4-5 hours</option>
+                        <option value="5+">More than 5 hours</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label><span class="question-number">4</span> How do you rate your comfort with using technology for
+                        learning? (1-10)</label>
+                    <div class="scale-group">
+                        <label class="scale-option"><input type="radio" name="techComfort"
+                                value="1"><span>1</span></label>
+                        <label class="scale-option"><input type="radio" name="techComfort"
+                                value="2"><span>2</span></label>
+                        <label class="scale-option"><input type="radio" name="techComfort"
+                                value="3"><span>3</span></label>
+                        <label class="scale-option"><input type="radio" name="techComfort"
+                                value="4"><span>4</span></label>
+                        <label class="scale-option"><input type="radio" name="techComfort"
+                                value="5"><span>5</span></label>
+                        <label class="scale-option"><input type="radio" name="techComfort"
+                                value="6"><span>6</span></label>
+                        <label class="scale-option"><input type="radio" name="techComfort"
+                                value="7"><span>7</span></label>
+                        <label class="scale-option"><input type="radio" name="techComfort"
+                                value="8"><span>8</span></label>
+                        <label class="scale-option"><input type="radio" name="techComfort"
+                                value="9"><span>9</span></label>
+                        <label class="scale-option"><input type="radio" name="techComfort"
+                                value="10"><span>10</span></label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2: Social Engagement -->
+            <div class="form-section">
+                <h2 class="form-section-title">👥 Social Engagement</h2>
+
+                <div class="form-group">
+                    <label><span class="question-number">5</span> How would you describe your interaction with
+                        classmates?</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="classmateInteraction" value="veryactive"> Very Active
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="classmateInteraction" value="active"> Active
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="classmateInteraction" value="moderate"> Moderate
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="classmateInteraction" value="limited"> Limited
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="classmateInteraction" value="isolated"> Isolated
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><span class="question-number">6</span> Are you involved in group projects/activities?</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="groupActivity" value="always"> Always
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="groupActivity" value="often"> Often
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="groupActivity" value="sometimes"> Sometimes
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="groupActivity" value="rarely"> Rarely
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><span class="question-number">7</span> Rate your participation in group activities (1 =
+                        Never, 10 = Always leads)</label>
+                    <div class="scale-group">
+                        <label class="scale-option"><input type="radio" name="groupParticipation"
+                                value="1"><span>1</span></label>
+                        <label class="scale-option"><input type="radio" name="groupParticipation"
+                                value="2"><span>2</span></label>
+                        <label class="scale-option"><input type="radio" name="groupParticipation"
+                                value="3"><span>3</span></label>
+                        <label class="scale-option"><input type="radio" name="groupParticipation"
+                                value="4"><span>4</span></label>
+                        <label class="scale-option"><input type="radio" name="groupParticipation"
+                                value="5"><span>5</span></label>
+                        <label class="scale-option"><input type="radio" name="groupParticipation"
+                                value="6"><span>6</span></label>
+                        <label class="scale-option"><input type="radio" name="groupParticipation"
+                                value="7"><span>7</span></label>
+                        <label class="scale-option"><input type="radio" name="groupParticipation"
+                                value="8"><span>8</span></label>
+                        <label class="scale-option"><input type="radio" name="groupParticipation"
+                                value="9"><span>9</span></label>
+                        <label class="scale-option"><input type="radio" name="groupParticipation"
+                                value="10"><span>10</span></label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><span class="question-number">8</span> Do you participate in extracurricular
+                        activities?</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="extracurricular" value="multiple"> Yes, multiple activities
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="extracurricular" value="one"> Yes, one activity
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="extracurricular" value="rarely"> Rarely
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="extracurricular" value="no"> No
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><span class="question-number">9</span> How often do you attend school/college events?</label>
+                    <select name="eventAttendance">
+                        <option value="">Select</option>
+                        <option value="always">Always</option>
+                        <option value="often">Often</option>
+                        <option value="sometimes">Sometimes</option>
+                        <option value="rarely">Rarely</option>
+                        <option value="never">Never</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Section 3: Lifestyle Factors -->
+            <div class="form-section">
+                <h2 class="form-section-title">🌙 Lifestyle & Well-being</h2>
+
+                <div class="form-group">
+                    <label><span class="question-number">10</span> How many hours do you sleep on average?</label>
+                    <select name="sleepHours">
+                        <option value="">Select</option>
+                        <option value="less4">Less than 4 hours</option>
+                        <option value="4-5">4-5 hours</option>
+                        <option value="5-6">5-6 hours</option>
+                        <option value="6-7">6-7 hours</option>
+                        <option value="7-8">7-8 hours</option>
+                        <option value="8+">More than 8 hours</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label><span class="question-number">11</span> Do you work part-time alongside studies?</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="partTimeWork" value="yes"> Yes, full-time
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="partTimeWork" value="yes"> Yes, part-time
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="partTimeWork" value="no"> No
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><span class="question-number">12</span> How would you rate your mental health
+                        recently?</label>
+                    <select name="mentalHealth">
+                        <option value="">Select</option>
+                        <option value="excellent">Excellent</option>
+                        <option value="good">Good</option>
+                        <option value="fair">Fair</option>
+                        <option value="poor">Poor</option>
+                        <option value="verypoor">Very Poor
+                        </option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label><span class="question-number">13</span> Do you face any personal challenges that affect your
+                        studies?</label>
+                    <textarea name="personalChallenges" rows="3"
+                        placeholder="Briefly describe any challenges (family, financial, health, etc.)"></textarea>
+                </div>
+            </div>
+
+            <!-- Section 4: Class Participation -->
+            <div class="form-section">
+                <h2 class="form-section-title">🏫 Class Participation</h2>
+
+                <div class="form-group">
+                    <label><span class="question-number">14</span> How often do you ask questions in class?</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="askQuestions" value="always"> Always
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="askQuestions" value="often"> Often
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="askQuestions" value="sometimes"> Sometimes
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="askQuestions" value="rarely"> Rarely
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="askQuestions" value="never"> Never
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><span class="question-number">15</span> Rate your class participation (1 = Silent observer,
+                        10 = Very active)</label>
+                    <div class="scale-group">
+                        <label class="scale-option"><input type="radio" name="classParticipation"
+                                value="1"><span>1</span></label>
+                        <label class="scale-option"><input type="radio" name="classParticipation"
+                                value="2"><span>2</span></label>
+                        <label class="scale-option"><input type="radio" name="classParticipation"
+                                value="3"><span>3</span></label>
+                        <label class="scale-option"><input type="radio" name="classParticipation"
+                                value="4"><span>4</span></label>
+                        <label class="scale-option"><input type="radio" name="classParticipation"
+                                value="5"><span>5</span></label>
+                        <label class="scale-option"><input type="radio" name="classParticipation"
+                                value="6"><span>6</span></label>
+                        <label class="scale-option"><input type="radio" name="classParticipation"
+                                value="7"><span>7</span></label>
+                        <label class="scale-option"><input type="radio" name="classParticipation"
+                                value="8"><span>8</span></label>
+                        <label class="scale-option"><input type="radio" name="classParticipation"
+                                value="9"><span>9</span></label>
+                        <label class="scale-option"><input type="radio" name="classParticipation"
+                                value="10"><span>10</span></label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><span class="question-number">16</span> How often do you take notes during classes?</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="noteTaking" value="always"> Always
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="noteTaking" value="often"> Often
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="noteTaking" value="sometimes"> Sometimes
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="noteTaking" value="never"> Never
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><span class="question-number">17</span> Additional observations about your
+                        engagement:</label>
+                    <textarea name="additionalEngagement" rows="3"
+                        placeholder="Any other information about your campus engagement..."></textarea>
+                </div>
+            </div>
+        </form>
+
+        <div class="form-footer">
+            <button type="button" class="btn-submit"
+                onclick="alert('This form is ready for Google Forms import.')">Submit Response</button>
+            <p class="privacy-note">🔒 Your data is secure and confidential</p>
+        </div>
+    </div>
+</body>
+
+</html>

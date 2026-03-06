@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Institutional Performance - Svadhya Data Collection</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .form-header {
+            background: linear-gradient(135deg, #f43b47 0%, #453a94 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .form-header h1 {
+            font-size: 26px;
+            margin-bottom: 10px;
+        }
+
+        .form-header p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+
+        .form-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-top: 15px;
+        }
+
+        .form-body {
+            padding: 40px;
+        }
+
+        .form-section {
+            margin-bottom: 35px;
+        }
+
+        .form-section-title {
+            font-size: 18px;
+            color: #f43b47;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .form-group label .required {
+            color: #e74c3c;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="number"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #fa709a;
+            box-shadow: 0 0 0 3px rgba(250, 112, 154, 0.1);
+        }
+
+        .radio-group,
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+        }
+
+        .radio-option,
+        .checkbox-option {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .radio-option:hover,
+        .checkbox-option:hover {
+            border-color: #fa709a;
+            background: #fff0f3;
+        }
+
+        .radio-option input,
+        .checkbox-option input {
+            margin-right: 10px;
+            width: 18px;
+            height: 18px;
+        }
+
+        .scale-group {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .scale-option {
+            flex: 1;
+            text-align: center;
+            padding: 15px 5px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .scale-option:hover {
+            border-color: #fa709a;
+        }
+
+        .scale-option input {
+            display: block;
+            margin: 0 auto 8px;
+        }
+
+        .scale-option span {
+            font-size: 11px;
+            color: #666;
+        }
+
+        .form-footer {
+            background: #f8f9fa;
+            padding: 30px 40px;
+            text-align: center;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            color: white;
+            border: none;
+            padding: 15px 50px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(250, 112, 154, 0.4);
+        }
+
+        .privacy-note {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .question-number {
+            display: inline-block;
+            width: 28px;
+            height: 28px;
+            background: #fa709a;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 28px;
+            font-size: 12px;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="form-container">
+        <div class="form-header">
+            <h1>🏫 Institutional Performance Assessment</h1>
+            <p>School/institution environment and resource evaluation</p>
+            <div class="form-badge">Form 5 of 5 • Institutional Performance</div>
+        </div>
+
+        <form class="form-body" id="institutionalForm">
+            <!-- Section 1: Institution Information -->
+            <div class="form-section">
+                <h2 class="form-section-title">📋 Institution Information</h2>
+
+                <div class="form-group">
+                    <label>Respondent Name <span class="required">*</span></label>
+                    <input type="text" name="respondentName" required placeholder="Enter your name">
+                </div>
+
+                <div class="form-group">
+                    <label>Role <span class="required">*</span></label>
+                    <select name="role" required>
+                        <option value="">Select Role</option>
+                        <option value="principal">Principal/Vice Principal</option>
+                        <option value="administrator">Administrator</option>
+                        <option value="teacher">Teacher</option>
+                        <option value="counselor">Counselor</option>
+                        <option value="supportstaff">Support Staff</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Institution Name <span class="required">*</span></label>
+                    <input type="text" name="institutionName" required placeholder="School/College name">
+                </div>
+
+                <div class="form-group">
+                    <label>Institution Type <span class="required">*</span></label>
+                    <select name="institutionType" required>
+                        <option value="">Select</option>
+                        <option value="school">School (K-12)</option>
+                        <option value="college">College</option>
+                        <option value="university">University</option>
+                        <option value="vocational">Vocational/Technical</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Total Student Enrollment</label>
+                    <select name="enrollment">
+                        <option value="">Select Range</option>
+                        <option value="0-100">0-100</option>
+                        <option value="101-500">101-500</option>
+                        <option value="501-1000">501-1000</option>
+                        <option value="1001-2000">1,001-2,000</option>
+                        <option value="2000+">More than 2,000</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Section 2: Infrastructure & Resources -->
+            <div class="form-section">
+                <h2 class="form-section-title">🏗️ Infrastructure & Resources</h2>
+
+                <div class="form-group">
+                    <label><span class="question-number">1</span> Quality of physical infrastructure (buildings,
+                        classrooms):</label>
+                    <div class="scale-group">
+                        <label class="scale-option"><input type="radio" name="infrastructure"
+                                value="1"><span>1</span></label>
+                        <label class="scale-option"><input type="radio" name="infrastructure"
+                                value="2"><span>2</span></label>
+                        <label class="scale-option"><input type="radio" name="infrastructure"
+                                value="3"><span>3</span></label>
+                        <label class="scale-option"><input type="radio" name="infrastructure"
+                                value="4"><span>4</span></label>
+                        <label class="scale-option"><input type="radio" name="infrastructure"
+                                value="5"><span>5</span></label>
+                        <label class="scale-option"><input type="radio" name="infrastructure"
+                                value="6"><span>6</span></label>
+                        <label class="scale-option"><input type="radio" name="infrastructure"
+                                value="7"><span>7</span></label>
+                        <label class="scale-option"><input type="radio" name="infrastructure"
+                                value="8"><span>8</span></label>
+                        <label class="scale-option"><input type="radio" name="infrastructure"
+                                value="9"><span>9</span></label>
+                        <label class="scale-option"><input type="radio" name="infrastructure"
+                                value="10"><span>10</span></label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><span class="question-number">2</span> Availability of technology (computers, internet, smart
+                        boards):</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="technology" value="excellent"> Excellent
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="technology" value="good"> Good
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="technology" value="average"> Average
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="technology" value="poor"> Poor
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><span class="question-number">3</span> Student-to-teacher ratio:</label>
+                    <select name="studentTeacherRatio">
+                        <option value="">Select</option>
+                        <option value="10">10:1 or better</option>
+                        <option value="15">15:1</option>
+                        <option value="20">20:1</option>
+                        <option value="25">25:1</option>
+                        <option value="30">30:1</option>
+                        <option value="35">35:1</option>
+                        <option value="40">40:1 or higher</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label><span class="question-number">4</span> Library and learning resources availability:</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="library" value="excellent"> Excellent
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="library" value="good"> Good
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="library" value="average"> Average
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="library" value="poor"> Poor
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 3: Teaching Quality -->
+            <div class="form-section">
+                <h2 class="form-section-title">👨‍🏫 Teaching Quality & Support</h2>
+
+                <div class="form-group">
+                    <label><span class="question-number">5</span> Overall teaching quality in the institution:</label>
+                    <div class="scale-group">
+                        <label class="scale-option"><input type="radio" name="teachingQuality"
+                                value="1"><span>1</span></label>
+                        <label class="scale-option"><input type="radio" name="teachingQuality"
+                                value="2"><span>2</span></label>
+                        <label class="scale-option"><input type="radio" name="teachingQuality"
+                                value="3"><span>3</span></label>
+                        <label class="scale-option"><input type="radio" name="teachingQuality"
+                                value="4"><span>4</span></label>
+                        <label class="scale-option"><input type="radio" name="teachingQuality"
+                                value="5"><span>5</span></label>
+                        <label class="scale-option"><input type="radio" name="teachingQuality"
+                                value="6"><span>6</span></label>
+                        <label class="scale-option"><input type="radio" name="teachingQuality"
+                                value="7"><span>7</span></label>
+                        <label class="scale-option"><input type="radio" name="teachingQuality"
+                                value="8"><span>8</span></label>
+                        <label class="scale-option"><input type="radio" name="teachingQuality"
+                                value="9"><span>9</span></label>
+                        <label class="scale-option"><input type="radio" name="teachingQuality"
+                                value="10"><span>10</span></label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><span class="question-number">6</span> Frequency of teacher professional development
+                        programs:</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="pdPrograms" value="monthly"> Monthly
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="pdPrograms" value="quarterly"> Quarterly
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="pdPrograms" value="yearly"> Yearly
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="pdPrograms" value="rarely"> Rarely
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><span class="question-number">7</span> Availability of student support services (counseling,
+                        mentoring):</label>
+                    <select name="supportServices">
+                        <option value="">Select</option>
+                        <option value="excellent">Excellent - Always available</option>
+                        <option value="good">Good - Usually available</option>
+                        <option value="average">Average - Sometimes available</option>
+                        <option value="limited">Limited</option>
+                        <option value="none">Not available</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label><span class="question-number">8</span> How would you rate the curriculum?</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="curriculum" value="excellent"> Excellent - Very relevant
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="curriculum" value="good"> Good - Mostly relevant
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="curriculum" value="average"> Average - Somewhat relevant
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="curriculum" value="poor"> Poor - Not relevant
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 4: Student Outcomes -->
+            <div class="form-section">
+                <h2 class="form-section-title">📊 Student Outcomes</h2>
+
+                <div class="form-group">
+                    <label><span class="question-number">9</span> Average pass rate (% of students passing):</label>
+                    <select name="passRate">
+                        <option value="">Select</option>
+                        <option value="90-100">90-100%</option>
+                        <option value="80-89">80-89%</option>
+                        <option value="70-79">70-79%</option>
+                        <option value="60-69">60-69%</option>
+                        <option value="below60">Below 60%</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label><span class="question-number">10</span> Average dropout rate (last academic year):</label>
+                    <select name="dropoutRate">
+                        <option value="">Select</option>
+                        <option value="0-2">0-2%</option>
+                        <option value="3-5">3-5%</option>
+                        <option value="6-10">6-10%</option>
+                        <option value="10-15">10-15%</option>
+                        <option value="15+">Above 15%</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label><span class="question-number">11</span> What percentage of students continue to higher
+                        education?</label>
+                    <select name="higherEd">
+                        <option value="">Select</option>
+                        <option value="80+">80% or more</option>
+                        <option value="60-79">60-79%</option>
+                        <option value="40-59">40-59%</option>
+                        <option value="20-39">20-39%</option>
+                        <option value="below20">Below 20%</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label><span class="question-number">12</span> Student satisfaction rate:</label>
+                    <div class="scale-group">
+                        <label class="scale-option"><input type="radio" name="satisfaction"
+                                value="1"><span>1</span></label>
+                        <label class="scale-option"><input type="radio" name="satisfaction"
+                                value="2"><span>2</span></label>
+                        <label class="scale-option"><input type="radio" name="satisfaction"
+                                value="3"><span>3</span></label>
+                        <label class="scale-option"><input type="radio" name="satisfaction"
+                                value="4"><span>4</span></label>
+                        <label class="scale-option"><input type="radio" name="satisfaction"
+                                value="5"><span>5</span></label>
+                        <label class="scale-option"><input type="radio" name="satisfaction"
+                                value="6"><span>6</span></label>
+                        <label class="scale-option"><input type="radio" name="satisfaction"
+                                value="7"><span>7</span></label>
+                        <label class="scale-option"><input type="radio" name="satisfaction"
+                                value="8"><span>8</span></label>
+                        <label class="scale-option"><input type="radio" name="satisfaction"
+                                value="9"><span>9</span></label>
+                        <label class="scale-option"><input type="radio" name="satisfaction"
+                                value="10"><span>10</span></label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 5: Challenges & Interventions -->
+            <div class="form-section">
+                <h2 class="form-section-title">⚠️ Challenges & Interventions</h2>
+
+                <div class="form-group">
+                    <label><span class="question-number">13</span> What are the main challenges affecting student
+                        retention?</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="challenges" value="economic"> Economic Factors
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="challenges" value="family"> Family Issues
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="challenges" value="academic"> Academic Struggles
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="challenges" value="motivation"> Lack of Motivation
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="challenges" value="employment"> Employment Conflicts
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="challenges" value="health"> Health Issues
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><span class="question-number">14</span> Does the institution have an early warning system for
+                        at-risk students?</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="earlyWarning" value="yes"> Yes, fully implemented
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="earlyWarning" value="partial"> Partially
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="earlyWarning" value="no"> No
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><span class="question-number">15</span> Are intervention programs available for struggling
+                        students?</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="interventions" value="yes"> Yes, comprehensive
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="interventions" value="limited"> Limited programs
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="interventions" value="no"> No
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><span class="question-number">16</span> How effective are these intervention
+                        programs?</label>
+                    <div class="scale-group">
+                        <label class="scale-option"><input type="radio" name="interventionEffectiveness"
+                                value="1"><span>1</span></label>
+                        <label class="scale-option"><input type="radio" name="interventionEffectiveness"
+                                value="2"><span>2</span></label>
+                        <label class="scale-option"><input type="radio" name="interventionEffectiveness"
+                                value="3"><span>3</span></label>
+                        <label class="scale-option"><input type="radio" name="interventionEffectiveness"
+                                value="4"><span>4</span></label>
+                        <label class="scale-option"><input type="radio" name="interventionEffectiveness"
+                                value="5"><span>5</span></label>
+                        <label class="scale-option"><input type="radio" name="interventionEffectiveness"
+                                value="6"><span>6</span></label>
+                        <label class="scale-option"><input type="radio" name="interventionEffectiveness"
+                                value="7"><span>7</span></label>
+                        <label class="scale-option"><input type="radio" name="interventionEffectiveness"
+                                value="8"><span>8</span></label>
+                        <label class="scale-option"><input type="radio" name="interventionEffectiveness"
+                                value="9"><span>9</span></label>
+                        <label class="scale-option"><input type="radio" name="interventionEffectiveness"
+                                value="10"><span>10</span></label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><span class="question-number">17</span> Additional comments about institutional
+                        performance:</label>
+                    <textarea name="additionalComments" rows="4"
+                        placeholder="Share additional observations or suggestions..."></textarea>
+                </div>
+            </div>
+        </form>
+
+        <div class="form-footer">
+            <button type="button" class="btn-submit"
+                onclick="alert('This form is ready for Google Forms import.')">Submit Assessment</button>
+            <p class="privacy-note">🔒 Institutional data is confidential</p>
+        </div>
+    </div>
+</body>
+
+</html>

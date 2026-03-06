@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Academic Profile - Svadhya Data Collection</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .form-header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .form-header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .form-header p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+
+        .form-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-top: 15px;
+        }
+
+        .form-body {
+            padding: 40px;
+        }
+
+        .form-section {
+            margin-bottom: 35px;
+        }
+
+        .form-section-title {
+            font-size: 18px;
+            color: #1e3c72;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .form-group label .required {
+            color: #e74c3c;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="number"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .radio-group,
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+        }
+
+        .radio-option,
+        .checkbox-option {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .radio-option:hover,
+        .checkbox-option:hover {
+            border-color: #667eea;
+            background: #f8f9ff;
+        }
+
+        .radio-option input,
+        .checkbox-option input {
+            margin-right: 10px;
+            width: 18px;
+            height: 18px;
+        }
+
+        .scale-group {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .scale-option {
+            flex: 1;
+            text-align: center;
+            padding: 15px 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .scale-option:hover {
+            border-color: #667eea;
+        }
+
+        .scale-option input {
+            display: block;
+            margin: 0 auto 8px;
+        }
+
+        .scale-option span {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .form-footer {
+            background: #f8f9fa;
+            padding: 30px 40px;
+            text-align: center;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 50px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .privacy-note {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .question-number {
+            display: inline-block;
+            width: 28px;
+            height: 28px;
+            background: #667eea;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 28px;
+            font-size: 12px;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="form-container">
+        <div class="form-header">
+            <h1>🎓 Student Academic Profile Form</h1>
+            <p>Comprehensive academic background assessment for Svadhya AI Analytics</p>
+            <div class="form-badge">Form 1 of 5 • Academic Profile</div>
+        </div>
+
+        <form class="form-body" id="academicProfileForm">
+            <!-- Section 1: Basic Information -->
+            <div class="form-section">
+                <h2 class="form-section-title">📋 Basic Information</h2>
+
+                <div class="form-group">
+                    <label>Student Full Name <span class="required">*</span></label>
+                    <input type="text" name="studentName" required placeholder="Enter full name">
+                </div>
+
+                <div class="form-group">
+                    <label>Student Email <span class="required">*</span></label>
+                    <input type="email" name="studentEmail" required placeholder="student@example.com">
+                </div>
+
+                <div class="form-group">
+                    <label>Student ID / Enrollment Number <span class="required">*</span></label>
+                    <input type="text" name="studentId" required placeholder="Enter enrollment number">
+                </div>
+
+                <div class="form-group">
+                    <label>Date of Birth <span class="required">*</span></label>
+                    <input type="date" name="dateOfBirth" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Current Grade/Class <span class="required">*</span></label>
+                    <select name="currentGrade" required>
+                        <option value="">Select Grade</option>
+                        <option value="9">Grade 9</option>
+                        <option value="10">Grade 10</option>
+                        <option value="11">Grade 11</option>
+                        <option value="12">Grade 12</option>
+                        <option value="UG1">UG Year 1</option>
+                        <option value="UG2">UG Year 2</option>
+                        <option value="UG3">UG Year 3</option>
+                        <option value="UG4">UG Year 4</option>
+                        <option value="PG1">PG Year 1</option>
+                        <option value="PG2">PG Year 2</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Stream/Department <span class="required">*</span></label>
+                    <select name="department" required>
+                        <option value="">Select Department</option>
+                        <option value="science">Science</option>
+                        <option value="commerce">Commerce</option>
+                        <option value="arts">Arts</option>
+                        <option value="engineering">Engineering</option>
+                        <option value="medicine">Medicine</option>
+                        <option value="management">Management</option>
+                        <option value="computer">Computer Science</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Section 2: Academic History -->
+            <div class="form-section">
+                <h2 class="form-section-title">📚 Academic History</h2>
+
+                <div class="form-group">
+                    <label><span class="question-number">1</span> What was your overall GPA in the last semester? (0-4
+                        Scale)</label>
+                    <input type="number" name="lastGpa" step="0.01" min="0" max="4" placeholder="e.g., 3.5">
+                </div>
+
+                <div class="form-group">
+                    <label><span class="question-number">2</span> How many backlogs/pending subjects do you currently
+                        have?</label>
+                    <input type="number" name="backlogs" min="0" placeholder="Enter number (0 if none)">
+                </div>
+
+                <div class="form-group">
+                    <label><span class="question-number">3</span> What is your average attendance percentage this
+                        semester?</label>
+                    <select name="attendance">
+                        <option value="">Select Range</option>
+                        <option value="95-100">95-100%</option>
+                        <option value="90-94">90-94%</option>
+                        <option value="85-89">85-89%</option>
+                        <option value="80-84">80-84%</option>
+                        <option value="75-79">75-79%</option>
+                        <option value="70-74">70-74%</option>
+                        <option value="65-69">65-69%</option>
+                        <option value="below65">Below 65%</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label><span class="question-number">4</span> How would you rate your academic performance compared
+                        to peers?</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="performanceRating" value="excellent"> Excellent (Top 10%)
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="performanceRating" value="good"> Good (Top 25%)
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="performanceRating" value="average"> Average (Middle 50%)
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="performanceRating" value="below"> Below Average (Bottom 25%)
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><span class="question-number">5</span> Have you ever repeated a grade/year?</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="repeatedGrade" value="yes"> Yes
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="repeatedGrade" value="no"> No
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><span class="question-number">6</span> How many hours do you study daily (outside
+                        class)?</label>
+                    <select name="studyHours">
+                        <option value="">Select</option>
+                        <option value="0-1">Less than 1 hour</option>
+                        <option value="1-2">1-2 hours</option>
+                        <option value="2-3">2-3 hours</option>
+                        <option value="3-4">3-4 hours</option>
+                        <option value="4-5">4-5 hours</option>
+                        <option value="5+">More than 5 hours</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Section 3: Study Patterns -->
+            <div class="form-section">
+                <h2 class="form-section-title">⏰ Study Patterns & Habits</h2>
+
+                <div class="form-group">
+                    <label><span class="question-number">7</span> How often do you submit assignments on time?</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="assignmentTimeliness" value="always"> Always
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="assignmentTimeliness" value="often"> Often
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="assignmentTimeliness" value="sometimes"> Sometimes
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="assignmentTimeliness" value="rarely"> Rarely
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><span class="question-number">8</span> Rate your regularity in attending classes (1 = Never,
+                        10 = Always)</label>
+                    <div class="scale-group">
+                        <label class="scale-option">
+                            <input type="radio" name="classRegularity" value="1"><span>1</span>
+                        </label>
+                        <label class="scale-option">
+                            <input type="radio" name="classRegularity" value="2"><span>2</span>
+                        </label>
+                        <label class="scale-option">
+                            <input type="radio" name="classRegularity" value="3"><span>3</span>
+                        </label>
+                        <label class="scale-option">
+                            <input type="radio" name="classRegularity" value="4"><span>4</span>
+                        </label>
+                        <label class="scale-option">
+                            <input type="radio" name="classRegularity" value="5"><span>5</span>
+                        </label>
+                        <label class="scale-option">
+                            <input type="radio" name="classRegularity" value="6"><span>6</span>
+                        </label>
+                        <label class="scale-option">
+                            <input type="radio" name="classRegularity" value="7"><span>7</span>
+                        </label>
+                        <label class="scale-option">
+                            <input type="radio" name="classRegularity" value="8"><span>8</span>
+                        </label>
+                        <label class="scale-option">
+                            <input type="radio" name="classRegularity" value="9"><span>9</span>
+                        </label>
+                        <label class="scale-option">
+                            <input type="radio" name="classRegularity" value="10"><span>10</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><span class="question-number">9</span> Do you use online learning platforms
+                        regularly?</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="onlineLearning" value="daily"> Daily
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="onlineLearning" value="weekly"> Weekly
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="onlineLearning" value="monthly"> Monthly
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="onlineLearning" value="rarely"> Rarely/Never
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><span class="question-number">10</span> How would you describe your study environment at
+                        home?</label>
+                    <select name="studyEnvironment">
+                        <option value="">Select</option>
+                        <option value="excellent">Excellent - Dedicated quiet space</option>
+                        <option value="good">Good - Mostly quiet with minor distractions</option>
+                        <option value="moderate">Moderate - Some distractions</option>
+                        <option value="poor">Poor - Many distractions</option>
+                        <option value="verypoor">Very Poor - Not suitable for study</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Section 4: Support & Resources -->
+            <div class="form-section">
+                <h2 class="form-section-title">🤝 Support Systems</h2>
+
+                <div class="form-group">
+                    <label><span class="question-number">11</span> Do you receive academic support/tutoring?</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="tutoring" value="yes"> Yes
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="tutoring" value="no"> No
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><span class="question-number">12</span> How often do you interact with teachers outside
+                        class?</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="teacherInteraction" value="weekly"> Weekly
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="teacherInteraction" value="monthly"> Monthly
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="teacherInteraction" value="rarely"> Rarely
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="teacherInteraction" value="never"> Never
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><span class="question-number">13</span> Are you part of any study groups?</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="studyGroup" value="active"> Yes, active member
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="studyGroup" value="sometimes"> Sometimes
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="studyGroup" value="no"> No
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><span class="question-number">14</span> Additional comments about your academic
+                        experience:</label>
+                    <textarea name="additionalComments" rows="4"
+                        placeholder="Share any additional information that may help us understand your academic profile..."></textarea>
+                </div>
+            </div>
+        </form>
+
+        <div class="form-footer">
+            <button type="button" class="btn-submit"
+                onclick="alert('This form is ready for Google Forms import. Export questions to create your Google Form.')">Submit
+                Response</button>
+            <p class="privacy-note">🔒 Your data is secure and will only be used for academic analytics</p>
+        </div>
+    </div>
+</body>
+
+</html>
